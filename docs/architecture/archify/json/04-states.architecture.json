@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tikan — Screen & Data States",
+    "subtitle": "UI state transitions across loading, live data, fallback sample data, and empty state",
+    "output": "html/04-states.html"
+  },
+  "components": [
+    {
+      "id": "state_loading",
+      "type": "frontend",
+      "label": "Loading",
+      "sublabel": "_isLoading == true · CircularProgressIndicator",
+      "pos": [40, 140],
+      "size": [230, 68],
+      "tag": "state"
+    },
+    {
+      "id": "state_live",
+      "type": "backend",
+      "label": "Live Cards Loaded",
+      "sublabel": "fetched.isNotEmpty · Upupa records shown",
+      "pos": [430, 70],
+      "size": [235, 68],
+      "tag": "active"
+    },
+    {
+      "id": "state_fallback",
+      "type": "external",
+      "label": "Sample Fallback",
+      "sublabel": "fetched.isEmpty or exception · sampleCards",
+      "pos": [430, 230],
+      "size": [235, 68],
+      "tag": "fallback"
+    },
+    {
+      "id": "state_empty",
+      "type": "external",
+      "label": "Empty ('No card found')",
+      "sublabel": "_cards.isEmpty when fallbackCards is []",
+      "pos": [825, 140],
+      "size": [235, 68],
+      "tag": "empty"
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "state_loading",
+      "to": "state_live",
+      "label": "Records returned",
+      "variant": "emphasis"
+    },
+    {
+      "from": "state_loading",
+      "to": "state_fallback",
+      "label": "Empty / error",
+      "variant": "dashed"
+    },
+    {
+      "from": "state_live",
+      "to": "state_loading",
+      "label": "Refresh action",
+      "variant": "emphasis"
+    },
+    {
+      "from": "state_fallback",
+      "to": "state_empty",
+      "label": "No fallback cards",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Predictable UI States",
+      "items": [
+        "Avoids dead-end error screens by falling back to sampleCards when Upupa is offline",
+        "Shows 'No card found' only if both fetched cards and fallbackCards are empty"
+      ]
+    }
+  ]
+}

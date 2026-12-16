@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ac61e178-d91f-477a-8bdd-086c11dbe3d6",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/hadi/5ec0ndbr42n/biological_system/nervous_system/central_nervous_system/brain/mind/memory/founder_loc/ftdc_ir/srv_repositories/tikan/docs/architecture/archify/json/03-flows.architecture.json",
+  "output": "/home/hadi/5ec0ndbr42n/biological_system/nervous_system/central_nervous_system/brain/mind/memory/founder_loc/ftdc_ir/srv_repositories/tikan/docs/architecture/archify/html/03-flows.html",
+  "specification": {
+    "sha256": "c37c983315512bcf5cd31995363aa83c52b8c99a643dd5bb4a93c25533a25e72",
+    "bytes": 2970
+  },
+  "artifact": {
+    "sha256": "b7815545c476752b722a48c2b860d7aea62e8ce50d86fab68732f9ee04c56ae5",
+    "bytes": 937541
+  }
+}

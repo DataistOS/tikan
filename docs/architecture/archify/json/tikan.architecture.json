@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tikan — Architecture Overview",
+    "subtitle": "Minimalist Flutter card & balance viewer integrated with Upupa ('tikan' collection)",
+    "output": "html/tikan.html"
+  },
+  "components": [
+    {
+      "id": "tikan_client",
+      "type": "frontend",
+      "label": "Tikan Flutter Client",
+      "sublabel": "TikanApp · CardHomeScreen · CustomerCardView",
+      "pos": [40, 140],
+      "size": [240, 68],
+      "tag": "flutter ui"
+    },
+    {
+      "id": "tikan_data",
+      "type": "backend",
+      "label": "Model & Service Layer",
+      "sublabel": "TikanCard · TikanCardService · sampleCards",
+      "pos": [435, 140],
+      "size": [240, 68],
+      "tag": "domain & io"
+    },
+    {
+      "id": "upupa_sdk",
+      "type": "backend",
+      "label": "upupa_dart & Upupa BaaS",
+      "sublabel": "UpupaClient · collection 'tikan'",
+      "pos": [835, 70],
+      "size": [240, 68],
+      "tag": "backend"
+    },
+    {
+      "id": "qa_pipeline",
+      "type": "external",
+      "label": "Analyze, Test & Release",
+      "sublabel": "dart analyze · flutter test · release.yml",
+      "pos": [835, 230],
+      "size": [240, 68],
+      "tag": "quality & ci"
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "tikan_client",
+      "to": "tikan_data",
+      "label": "Load & switch cards",
+      "variant": "emphasis",
+      "labelAt": [355, 118]
+    },
+    {
+      "from": "tikan_data",
+      "to": "upupa_sdk",
+      "label": "GET /tikan records",
+      "variant": "emphasis",
+      "labelAt": [755, 92]
+    },
+    {
+      "from": "tikan_client",
+      "to": "qa_pipeline",
+      "label": "Widget & static checks",
+      "variant": "dashed",
+      "labelAt": [755, 255]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Focused Scope",
+      "items": [
+        "Built solely to view customer cards, card status, and balances cleanly",
+        "Backed by collection 'tikan' in Upupa with instant local sample fallback"
+      ]
+    }
+  ]
+}

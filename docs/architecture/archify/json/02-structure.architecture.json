@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tikan — Codebase & Module Structure",
+    "subtitle": "Clean Flutter layout across entry point, models, services, widgets, screens, and tests",
+    "output": "html/02-structure.html"
+  },
+  "components": [
+    {
+      "id": "main_dart",
+      "type": "frontend",
+      "label": "lib/main.dart",
+      "sublabel": "TikanApp · UPUPA_BASE_URL env config",
+      "pos": [40, 140],
+      "size": [225, 68],
+      "tag": "entry"
+    },
+    {
+      "id": "home_screen",
+      "type": "frontend",
+      "label": "lib/screens/card_home_screen.dart",
+      "sublabel": "CardHomeScreen · loading, refresh & card switcher",
+      "pos": [415, 70],
+      "size": [250, 68],
+      "tag": "screen"
+    },
+    {
+      "id": "card_widget",
+      "type": "frontend",
+      "label": "lib/widgets/customer_card_view.dart",
+      "sublabel": "CustomerCardView · card layout & balance formatting",
+      "pos": [415, 225],
+      "size": [250, 68],
+      "tag": "widget"
+    },
+    {
+      "id": "card_model",
+      "type": "backend",
+      "label": "lib/models/tikan_card.dart",
+      "sublabel": "TikanCard · fromMap() · sampleCards",
+      "pos": [820, 225],
+      "size": [235, 68],
+      "tag": "model"
+    },
+    {
+      "id": "card_service_mod",
+      "type": "backend",
+      "label": "lib/services/tikan_card_service.dart",
+      "sublabel": "TikanCardService · UpupaClient & fetchCards()",
+      "pos": [820, 70],
+      "size": [235, 68],
+      "tag": "service"
+    },
+    {
+      "id": "widget_test_mod",
+      "type": "external",
+      "label": "test/widget_test.dart",
+      "sublabel": "Widget test for card & balance rendering",
+      "pos": [40, 275],
+      "size": [225, 64],
+      "tag": "test"
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "main_dart",
+      "to": "home_screen",
+      "label": "Passes baseUrl",
+      "variant": "emphasis",
+      "labelAt": [340, 92]
+    },
+    {
+      "from": "home_screen",
+      "to": "card_service_mod",
+      "label": "Requests cards",
+      "variant": "emphasis",
+      "labelAt": [740, 92]
+    },
+    {
+      "from": "home_screen",
+      "to": "card_widget",
+      "label": "Renders active card",
+      "variant": "emphasis",
+      "labelAt": [540, 182]
+    },
+    {
+      "from": "card_service_mod",
+      "to": "card_model",
+      "label": "Maps records",
+      "variant": "emphasis",
+      "labelAt": [938, 182]
+    },
+    {
+      "from": "widget_test_mod",
+      "to": "home_screen",
+      "label": "Verifies UI",
+      "variant": "dashed",
+      "labelAt": [340, 265]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Schema Alignment",
+      "items": [
+        "TikanCard maps card_number, holder_name, card_title, balance, currency, and status from record.data",
+        "Parses numeric or string balance values safely into double"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lifecycle & Cleanup",
+      "items": [
+        "CardHomeScreen creates TikanCardService in initState and disposes it in dispose",
+        "Checks mounted before updating state after async fetch"
+      ]
+    }
+  ]
+}

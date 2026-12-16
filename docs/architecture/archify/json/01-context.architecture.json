@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tikan — System & Runtime Context",
+    "subtitle": "Minimalist Flutter customer card and balance viewer backed by Upupa BaaS",
+    "output": "html/01-context.html"
+  },
+  "components": [
+    {
+      "id": "tikan_ui",
+      "type": "frontend",
+      "label": "Tikan Flutter App",
+      "sublabel": "CardHomeScreen · CustomerCardView · UPUPA_BASE_URL",
+      "pos": [40, 140],
+      "size": [240, 68],
+      "tag": "viewer ui"
+    },
+    {
+      "id": "card_service",
+      "type": "backend",
+      "label": "TikanCardService",
+      "sublabel": "fetchCards() · TikanCard.fromMap · sampleCards fallback",
+      "pos": [430, 140],
+      "size": [245, 68],
+      "tag": "data layer"
+    },
+    {
+      "id": "upupa_baas",
+      "type": "backend",
+      "label": "Upupa BaaS Server",
+      "sublabel": "upupa_dart · /api/v1/collections/tikan/records",
+      "pos": [835, 70],
+      "size": [245, 68],
+      "tag": "baas api"
+    },
+    {
+      "id": "sample_store",
+      "type": "external",
+      "label": "Built-in Sample Cards",
+      "sublabel": "TikanCard.sampleCards · offline/empty fallback",
+      "pos": [835, 230],
+      "size": [245, 68],
+      "tag": "fallback"
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "tikan_ui",
+      "to": "card_service",
+      "label": "Load & refresh cards",
+      "variant": "emphasis",
+      "labelAt": [355, 118]
+    },
+    {
+      "from": "card_service",
+      "to": "upupa_baas",
+      "label": "getList('tikan')",
+      "variant": "emphasis",
+      "labelAt": [755, 92]
+    },
+    {
+      "from": "card_service",
+      "to": "sample_store",
+      "label": "Fallback on error/empty",
+      "variant": "dashed",
+      "labelAt": [755, 255]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Viewer-Only Scope",
+      "items": [
+        "Displays customer card details (card_number, holder_name, card_title, status) and formatted balance + currency",
+        "Excludes developer tooling, hardware simulators, or payment/mutation controls"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Upupa Integration",
+      "items": [
+        "Connects via local upupa_dart package using UPUPA_BASE_URL (default http://127.0.0.1:8090)",
+        "Gracefully falls back to TikanCard.sampleCards when unreachable or when no records exist"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,11 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+## [0.1.1] - 2026-12-16
 
+### Added
+- Add Archify architecture specifications and build pipeline under `docs/architecture/archify/` (`01-context`, `02-structure`, `03-flows`, `04-states`, and `tikan`) with generated HTML and delivery artifacts.
+- Bump `VERSION` to `0.1.1`.
+- 
 ## [0.1.0] - 2026-12-16
 
 ### Added

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tikan — Card Loading & Display Flows",
+    "subtitle": "Startup fetch, sample cards fallback, manual refresh, and card selection flow",
+    "output": "html/03-flows.html"
+  },
+  "components": [
+    {
+      "id": "app_start",
+      "type": "frontend",
+      "label": "1. App & initState",
+      "sublabel": "UPUPA_BASE_URL · _loadCards()",
+      "pos": [40, 145],
+      "size": [210, 66],
+      "tag": "entry"
+    },
+    {
+      "id": "card_service",
+      "type": "backend",
+      "label": "2. TikanCardService",
+      "sublabel": "fetchCards() · TikanCard.fromMap",
+      "pos": [325, 145],
+      "size": [220, 66],
+      "tag": "service"
+    },
+    {
+      "id": "upupa_records",
+      "type": "backend",
+      "label": "Upupa 'tikan' Records",
+      "sublabel": "upupa_dart · getList('tikan')",
+      "pos": [625, 65],
+      "size": [225, 66],
+      "tag": "backend"
+    },
+    {
+      "id": "sample_fallback",
+      "type": "external",
+      "label": "TikanCard.sampleCards",
+      "sublabel": "Fallback on error or empty list",
+      "pos": [625, 225],
+      "size": [225, 66],
+      "tag": "fallback"
+    },
+    {
+      "id": "card_viewer",
+      "type": "frontend",
+      "label": "3. CardHomeScreen",
+      "sublabel": "CustomerCardView · ChoiceChip",
+      "pos": [925, 145],
+      "size": [220, 66],
+      "tag": "viewer ui"
+    }
+  ],
+  "boundaries": [],
+  "connections": [
+    {
+      "from": "app_start",
+      "to": "card_service",
+      "label": "Load cards",
+      "variant": "emphasis"
+    },
+    {
+      "from": "card_service",
+      "to": "upupa_records",
+      "label": "Query API",
+      "variant": "emphasis",
+      "labelAt": [585, 82]
+    },
+    {
+      "from": "card_service",
+      "to": "sample_fallback",
+      "label": "Error / empty",
+      "variant": "dashed",
+      "labelAt": [585, 272]
+    },
+    {
+      "from": "upupa_records",
+      "to": "card_viewer",
+      "label": "Live cards",
+      "variant": "emphasis",
+      "labelAt": [888, 82]
+    },
+    {
+      "from": "sample_fallback",
+      "to": "card_viewer",
+      "label": "Sample cards",
+      "variant": "dashed",
+      "labelAt": [888, 272]
+    },
+    {
+      "from": "card_viewer",
+      "to": "card_service",
+      "label": "Refresh",
+      "variant": "emphasis",
+      "labelAt": [738, 152]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Fetch & Refresh Flow",
+      "items": [
+        "Initializes _loadCards() in initState and supports manual refresh from AppBar",
+        "Uses fetched records when non-empty, otherwise falls back to TikanCard.sampleCards"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Card Selection & Formatting",
+      "items": [
+        "Resets _selectedIndex to 0 after loading and switches cards via ChoiceChip",
+        "Formats integer balances without decimals and separates thousands with commas"
+      ]
+    }
+  ]
+}
