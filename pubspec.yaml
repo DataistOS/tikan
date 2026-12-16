@@ -1,0 +1,38 @@
+# General Section (Metadata)
+name: tikan
+homepage: https://tikan.dataist.ir/
+issue_tracker: https://github.com/DataistOS/tikan/issues
+documentation: https://dpic.dataist.ir/heuristic/_source/category/tools/tikan.html
+description: "Tikan: Metal Credit Card platform"
+publish_to: 'none'
+version: 0.1.0+1
+
+# Environment
+environment:
+  sdk: ^3.8.1
+
+# Dependencies
+dependencies:
+  # Flutter SDK
+  flutter:
+    sdk: flutter
+
+  # Backend SDK
+  upupa_dart:
+    path: ../upupa/upupa_dart
+
+  # Icons
+  cupertino_icons: ^1.0.8
+
+# Development Dependencies
+dev_dependencies:
+  # Flutter Testing SDK
+  flutter_test:
+    sdk: flutter
+
+  # Linting & Code Style
+  flutter_lints: ^5.0.0
+
+# Flutter specific configurations
+flutter:
+  uses-material-design: true
