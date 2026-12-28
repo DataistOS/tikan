@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2] - 2026-12-28
+
+### Added
+- Add `docs/numbering.md` specifying the 12-digit account and 16-digit card formats, ISO 7064 MOD 10 (Luhn) check digits, ISO/IEC 7812-1 card layout, and deterministic SHA-256 serial derivation.
+- Add `tools/numbering.py` with built-in self-tests (`--self-test`), JSON output, and explicit rejection of national-ID inputs.
+- Add `tools/README.md`.
+
 ## [0.1.1] - 2026-12-16
 
 ### Added
